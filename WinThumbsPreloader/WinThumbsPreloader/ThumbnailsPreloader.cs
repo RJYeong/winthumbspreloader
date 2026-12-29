@@ -22,7 +22,8 @@ namespace WinThumbsPreloader
     //Preload all thumbnails, show progress dialog
     class ThumbnailsPreloader
     {
-        private DirectoryScanner directoryScanner;
+        private readonly List<DirectoryScanner> directoryScanners;
+        private readonly Action<ThumbnailsPreloader> completed; //Null when the application must exit after processing
         private ProgressDialog progressDialog;
         private System.Windows.Forms.Timer progressDialogUpdateTimer;
 
@@ -56,13 +57,25 @@ namespace WinThumbsPreloader
             }
 
             // Normal mode for when passing a directory through the command line
-            directoryScanner = new DirectoryScanner(path, includeNestedDirectories);
+            directoryScanners = new List<DirectoryScanner> { new DirectoryScanner(path, includeNestedDirectories) };
             if (!silentMode)
             {
                 InitProgressDialog();
                 InitProgressDialogUpdateTimer();
             }
             _multiThreaded = multiThreaded;
+            Run();
+        }
+
+        //Preloads several directories in one run and shows one progress dialog. Must be called on a thread with a message loop.
+        //Calls completed on that thread, after processing or cancellation, instead of exiting the application.
+        public ThumbnailsPreloader(IEnumerable<string> directoryPaths, bool includeNestedDirectories, bool multiThreaded, Action<ThumbnailsPreloader> completed)
+        {
+            directoryScanners = directoryPaths.Select(directoryPath => new DirectoryScanner(directoryPath, includeNestedDirectories)).ToList();
+            this.completed = completed;
+            _multiThreaded = multiThreaded;
+            InitProgressDialog();
+            InitProgressDialogUpdateTimer();
             Run();
         }
 
@@ -123,48 +136,73 @@ namespace WinThumbsPreloader
 
         private async void Run()
         {
-            await Task.Run(() =>
+            try
             {
-                //Set the process priority to Below Normal to prevent system unresponsiveness
-                using (Process p = Process.GetCurrentProcess())
-                    p.PriorityClass = ProcessPriorityClass.BelowNormal;
+                await Task.Run(() => ProcessDirectories());
+            }
+            finally
+            {
+                if (completed != null)
+                {
+                    progressDialogUpdateTimer.Dispose();
+                    progressDialog.Dispose();
+                    completed(this);
+                }
+            }
+            if (completed == null) Application.Exit();
+        }
 
-                state = ThumbnailsPreloaderState.GettingNumberOfItems;
+        private void ProcessDirectories()
+        {
+            //Set the process priority to Below Normal to prevent system unresponsiveness
+            using (Process p = Process.GetCurrentProcess())
+                p.PriorityClass = ProcessPriorityClass.BelowNormal;
 
-                List<string> items = new List<string>();
+            state = ThumbnailsPreloaderState.GettingNumberOfItems;
+
+            List<string> items = new List<string>();
+            foreach (DirectoryScanner directoryScanner in directoryScanners)
+            {
+                List<string> directoryItems = new List<string>();
                 foreach (Tuple<int, List<string>> itemsCount in directoryScanner.GetItemsCount()) //Get items and items count
                 {
-                    totalItemsCount = itemsCount.Item1;
-                    items = itemsCount.Item2;
+                    totalItemsCount = items.Count + itemsCount.Item1;
+                    directoryItems = itemsCount.Item2;
                     if (state == ThumbnailsPreloaderState.Canceled) return;
                 }
-                if (totalItemsCount == 0)
-                {
-                    state = ThumbnailsPreloaderState.Done;
-                    return;
-                }
+                items.AddRange(directoryItems);
+            }
+            if (directoryScanners.Count > 1)
+            {
+                //A selected directory can be inside another selected directory
+                items = items.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+                totalItemsCount = items.Count;
+            }
+            if (totalItemsCount == 0)
+            {
+                state = ThumbnailsPreloaderState.Done;
+                return;
+            }
 
-                state = ThumbnailsPreloaderState.Processing; //Start processing
-                if (!_multiThreaded)
+            state = ThumbnailsPreloaderState.Processing; //Start processing
+            if (!_multiThreaded)
+            {
+                foreach (string item in items)
                 {
-                    foreach (string item in items)
+                    try
                     {
-                        try
-                        {
-                            currentFile = item;
-                            ThumbnailPreloader.PreloadThumbnail(item);
-                            if (Interlocked.Increment(ref processedItemsCount) == totalItemsCount) state = ThumbnailsPreloaderState.Done;
-                            if (state == ThumbnailsPreloaderState.Canceled) Application.Exit();
-                        }
-                        catch (Exception) { } // Do nothing
+                        currentFile = item;
+                        ThumbnailPreloader.PreloadThumbnail(item);
+                        if (Interlocked.Increment(ref processedItemsCount) == totalItemsCount) state = ThumbnailsPreloaderState.Done;
+                        if (state == ThumbnailsPreloaderState.Canceled) return;
                     }
+                    catch (Exception) { } // Do nothing
                 }
-                else
-                {
-                    ProcessWithAdaptiveWorkers(items);
-                }
-            });
-            Application.Exit();
+            }
+            else
+            {
+                ProcessWithAdaptiveWorkers(items);
+            }
         }
 
         private void ProcessWithAdaptiveWorkers(List<string> items)

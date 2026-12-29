@@ -88,6 +88,114 @@ namespace WinThumbsPreloader.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to About.
+        /// </summary>
+        internal static string MainForm_About {
+            get {
+                return ResourceManager.GetString("MainForm_About", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add folder....
+        /// </summary>
+        internal static string MainForm_AddFolder {
+            get {
+                return ResourceManager.GetString("MainForm_AddFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose a folder to preload thumbnails for.
+        /// </summary>
+        internal static string MainForm_ChooseFolder {
+            get {
+                return ResourceManager.GetString("MainForm_ChooseFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Finished. Files processed: {0:N0}.
+        /// </summary>
+        internal static string MainForm_Finished {
+            get {
+                return ResourceManager.GetString("MainForm_Finished", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Folders to preload (you can also drag folders here):.
+        /// </summary>
+        internal static string MainForm_Folders {
+            get {
+                return ResourceManager.GetString("MainForm_Folders", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to These folders were not found:.
+        /// </summary>
+        internal static string MainForm_FoldersNotFound {
+            get {
+                return ResourceManager.GetString("MainForm_FoldersNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Include subfolders.
+        /// </summary>
+        internal static string MainForm_IncludeSubfolders {
+            get {
+                return ResourceManager.GetString("MainForm_IncludeSubfolders", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use multiple threads (faster).
+        /// </summary>
+        internal static string MainForm_Multithreaded {
+            get {
+                return ResourceManager.GetString("MainForm_Multithreaded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No supported files were found.
+        /// </summary>
+        internal static string MainForm_NoFilesFound {
+            get {
+                return ResourceManager.GetString("MainForm_NoFilesFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove.
+        /// </summary>
+        internal static string MainForm_RemoveFolder {
+            get {
+                return ResourceManager.GetString("MainForm_RemoveFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start.
+        /// </summary>
+        internal static string MainForm_Start {
+            get {
+                return ResourceManager.GetString("MainForm_Start", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stopped. Files processed: {0:N0} of {1:N0}.
+        /// </summary>
+        internal static string MainForm_Stopped {
+            get {
+                return ResourceManager.GetString("MainForm_Stopped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Icon similar to (Icon).
         /// </summary>
         internal static System.Drawing.Icon MainIcon {

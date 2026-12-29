@@ -55,6 +55,7 @@ namespace WinThumbsPreloader
                     return UpdateState.Error;
                 }
             });
+            if (IsDisposed) return; //The window was closed during the check
             switch (updateState)
             {
                 case UpdateState.Updated:
@@ -74,7 +75,7 @@ namespace WinThumbsPreloader
 
         private void CloseButton_Click(object sender, EventArgs e)
         {
-            Application.Exit();
+            Close(); //Returns to the main window when it is open
         }
 
         private void LicenceButton_Click(object sender, EventArgs e)

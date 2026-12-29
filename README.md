@@ -62,6 +62,16 @@ For better thumbnail and preview support with certain file types:
 
 ---
 
+## Folder Selection Window
+
+Start `WinThumbsPreloader.exe` without arguments, or from the Start menu, to choose folders in a window:
+
+1. Add folders with **Add folder...**, or drag them from Explorer into the list.
+2. Set **Include subfolders** and **Use multiple threads**.
+3. Select **Start**. All folders are processed in one run, and the window returns with the result.
+
+---
+
 ## Command-Line Usage
 
 ### CLI Options

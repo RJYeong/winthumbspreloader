@@ -154,4 +154,40 @@
   <data name="ThumbnailsPreloader_ItemsRemaining" xml:space="preserve">
     <value>Items remaining: {0:N0}</value>
   </data>
+  <data name="MainForm_About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="MainForm_AddFolder" xml:space="preserve">
+    <value>Add folder...</value>
+  </data>
+  <data name="MainForm_ChooseFolder" xml:space="preserve">
+    <value>Choose a folder to preload thumbnails for</value>
+  </data>
+  <data name="MainForm_Finished" xml:space="preserve">
+    <value>Finished. Files processed: {0:N0}</value>
+  </data>
+  <data name="MainForm_Folders" xml:space="preserve">
+    <value>Folders to preload (you can also drag folders here):</value>
+  </data>
+  <data name="MainForm_FoldersNotFound" xml:space="preserve">
+    <value>These folders were not found:</value>
+  </data>
+  <data name="MainForm_IncludeSubfolders" xml:space="preserve">
+    <value>Include subfolders</value>
+  </data>
+  <data name="MainForm_Multithreaded" xml:space="preserve">
+    <value>Use multiple threads (faster)</value>
+  </data>
+  <data name="MainForm_NoFilesFound" xml:space="preserve">
+    <value>No supported files were found</value>
+  </data>
+  <data name="MainForm_RemoveFolder" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="MainForm_Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="MainForm_Stopped" xml:space="preserve">
+    <value>Stopped. Files processed: {0:N0} of {1:N0}</value>
+  </data>
 </root>
