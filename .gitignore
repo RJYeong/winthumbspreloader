@@ -9,3 +9,7 @@
 /WinThumbsPreloader/WinThumbsPreloader/WinThumbsPreloader.csproj.user
 /WinThumbsPreloader/WinThumbsPreloader/WinThumbsPreloader.csproj.user
 /InnoSetup/.vshistory/installer.iss
+
+bin/
+obj/
+.vs/

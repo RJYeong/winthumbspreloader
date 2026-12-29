@@ -3,41 +3,64 @@ using System.Runtime.InteropServices;
 
 namespace WinThumbsPreloader
 {
-    //Preload one thumbnail
-    class ThumbnailPreloader
+    //Preloads thumbnails one at a time. The thumbnail cache object belongs to the thread that calls Preload,
+    //so an instance must be used and disposed on that same thread.
+    class ThumbnailPreloader : IThumbnailWorker
     {
-        public static void PreloadThumbnail(string filePath)
-        {
-            {
-                Guid iIdIShellItem;
-                iIdIShellItem = new Guid("43826d1e-e718-42ee-bc55-a1e261c37bfe");
-                Guid CLSIDLocalThumbnailCache = new Guid("50ef4544-ac9f-4a8e-b21b-8a26180db13f");
-                var TBCacheType = Type.GetTypeFromCLSID(CLSIDLocalThumbnailCache);
-                IThumbnailCache TBCache = (IThumbnailCache)Activator.CreateInstance(TBCacheType);
+        private const uint ThumbnailSize = 128;
+        private static readonly Guid shellItemInterfaceId = new Guid("43826d1e-e718-42ee-bc55-a1e261c37bfe");
+        private static readonly Guid localThumbnailCacheClassId = new Guid("50ef4544-ac9f-4a8e-b21b-8a26180db13f");
 
-                IShellItem shellItem = null;
-                ISharedBitmap bmp = null;
-                WTS_CACHEFLAGS cFlags;
-                WTS_THUMBNAILID bmpId;
-                try
+        private readonly WTS_FLAGS extractionFlags;
+        private IThumbnailCache thumbnailCache;
+
+        //forceExtraction reads the source file even when the thumbnail is already in the cache
+        public ThumbnailPreloader(bool forceExtraction = false)
+        {
+            extractionFlags = WTS_FLAGS.WTS_EXTRACTINPROC;
+            if (forceExtraction) extractionFlags |= WTS_FLAGS.WTS_FORCEEXTRACTION;
+        }
+
+        public static bool PreloadThumbnail(string filePath, bool forceExtraction = false)
+        {
+            using (ThumbnailPreloader thumbnailPreloader = new ThumbnailPreloader(forceExtraction))
+            {
+                return thumbnailPreloader.Preload(filePath);
+            }
+        }
+
+        //Returns false when Windows cannot create a thumbnail for the file
+        public bool Preload(string filePath)
+        {
+            IShellItem shellItem = null;
+            ISharedBitmap thumbnailBitmap = null;
+            WTS_CACHEFLAGS cacheFlags;
+            WTS_THUMBNAILID thumbnailId;
+            try
+            {
+                if (thumbnailCache == null)
                 {
-                    SHCreateItemFromParsingName(filePath, IntPtr.Zero, iIdIShellItem, out shellItem);
-                    TBCache.GetThumbnail(shellItem, 128, WTS_FLAGS.WTS_EXTRACTINPROC, out bmp, out cFlags, out bmpId);
+                    thumbnailCache = (IThumbnailCache)Activator.CreateInstance(Type.GetTypeFromCLSID(localThumbnailCacheClassId));
                 }
-                catch (Exception)
-                {
-                    // Do nothing
-                }
-                finally
-                {
-                    if (bmp != null) Marshal.ReleaseComObject(bmp);
-                    if (shellItem != null) Marshal.ReleaseComObject(shellItem);
-                    if (TBCache != null) Marshal.ReleaseComObject(TBCache);
-                    bmp = null;
-                    shellItem = null;
-                    TBCache = null;
-                }
-            };
+                SHCreateItemFromParsingName(filePath, IntPtr.Zero, shellItemInterfaceId, out shellItem);
+                thumbnailCache.GetThumbnail(shellItem, ThumbnailSize, extractionFlags, out thumbnailBitmap, out cacheFlags, out thumbnailId);
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+            finally
+            {
+                if (thumbnailBitmap != null) Marshal.ReleaseComObject(thumbnailBitmap);
+                if (shellItem != null) Marshal.ReleaseComObject(shellItem);
+            }
+        }
+
+        public void Dispose()
+        {
+            if (thumbnailCache != null) Marshal.ReleaseComObject(thumbnailCache);
+            thumbnailCache = null;
         }
 
         //Import native functions
@@ -76,8 +99,8 @@ namespace WinThumbsPreloader
             WTS_EXTRACT = 0x00000000,
             WTS_INCACHEONLY = 0x00000001,
             WTS_FASTEXTRACT = 0x00000002,
-            WTS_SLOWRECLAIM = 0x00000004,
-            WTS_FORCEEXTRACTION = 0x00000008,
+            WTS_FORCEEXTRACTION = 0x00000004,
+            WTS_SLOWRECLAIM = 0x00000008,
             WTS_EXTRACTDONOTCACHE = 0x00000020,
             WTS_SCALETOREQUESTEDSIZE = 0x00000040,
             WTS_SKIPFASTEXTRACT = 0x00000080,

@@ -2,6 +2,7 @@ using System;
 using System.Windows.Forms;
 using System.IO;
 using WinThumbsPreloader.Properties;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -23,15 +24,19 @@ namespace WinThumbsPreloader
     {
         private DirectoryScanner directoryScanner;
         private ProgressDialog progressDialog;
-        private Timer progressDialogUpdateTimer;
+        private System.Windows.Forms.Timer progressDialogUpdateTimer;
 
         protected bool _multiThreaded;
 
-        public ThumbnailsPreloaderState state = ThumbnailsPreloaderState.GettingNumberOfItems;
+        private static readonly TimeSpan throughputMeasurementInterval = TimeSpan.FromSeconds(2);
+        private static readonly TimeSpan cancellationCheckInterval = TimeSpan.FromMilliseconds(100);
+        private const int MinimumFilesPerMeasurement = 32; //With fewer files, the measured throughput is mostly noise
+
+        public volatile ThumbnailsPreloaderState state = ThumbnailsPreloaderState.GettingNumberOfItems;
         public ThumbnailsPreloaderState prevState = ThumbnailsPreloaderState.New;
         public int totalItemsCount = 0;
         public int processedItemsCount = 0;
-        public string currentFile = "";
+        public volatile string currentFile = "";
 
         string executablePath = "";
 
@@ -108,10 +113,11 @@ namespace WinThumbsPreloader
                     progressDialog.Maximum = totalItemsCount;
                     progressDialog.Marquee = false;
                 }
-                progressDialog.Title = String.Format(Resources.ThumbnailsPreloader_Processing, (processedItemsCount * 100) / totalItemsCount);
+                int currentProcessedItemsCount = Volatile.Read(ref processedItemsCount);
+                progressDialog.Title = String.Format(Resources.ThumbnailsPreloader_Processing, (currentProcessedItemsCount * 100) / totalItemsCount);
                 progressDialog.Line2 = Resources.ThumbnailsPreloader_Name + ": " + Path.GetFileName(currentFile);
-                progressDialog.Line3 = String.Format(Resources.ThumbnailsPreloader_ItemsRemaining, totalItemsCount - processedItemsCount);
-                progressDialog.Value = processedItemsCount;
+                progressDialog.Line3 = String.Format(Resources.ThumbnailsPreloader_ItemsRemaining, totalItemsCount - currentProcessedItemsCount);
+                progressDialog.Value = currentProcessedItemsCount;
             }
         }
 
@@ -147,8 +153,7 @@ namespace WinThumbsPreloader
                         {
                             currentFile = item;
                             ThumbnailPreloader.PreloadThumbnail(item);
-                            processedItemsCount++;
-                            if (processedItemsCount == totalItemsCount) state = ThumbnailsPreloaderState.Done;
+                            if (Interlocked.Increment(ref processedItemsCount) == totalItemsCount) state = ThumbnailsPreloaderState.Done;
                             if (state == ThumbnailsPreloaderState.Canceled) Application.Exit();
                         }
                         catch (Exception) { } // Do nothing
@@ -156,24 +161,43 @@ namespace WinThumbsPreloader
                 }
                 else
                 {
-                    Parallel.ForEach(
-                        items,
-                        new ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount },
-                        item =>
-                        {
-                            try
-                            {
-                                currentFile = item;
-                                ThumbnailPreloader.PreloadThumbnail(item);
-                                processedItemsCount++;
-                                if (processedItemsCount == totalItemsCount) state = ThumbnailsPreloaderState.Done;
-                                if (state == ThumbnailsPreloaderState.Canceled) Application.Exit();
-                            }
-                            catch (Exception) { } // Do nothing
-                        });
+                    ProcessWithAdaptiveWorkers(items);
                 }
             });
             Application.Exit();
+        }
+
+        private void ProcessWithAdaptiveWorkers(List<string> items)
+        {
+            AdaptiveWorkerController workerController = new AdaptiveWorkerController();
+            ThumbnailWorkerPool workerPool = new ThumbnailWorkerPool(
+                items,
+                () => new ThumbnailPreloader(),
+                filePath => currentFile = filePath,
+                isSuccessful => Interlocked.Increment(ref processedItemsCount));
+
+            Stopwatch measurementStopwatch = Stopwatch.StartNew();
+            int processedItemsCountAtMeasurementStart = 0;
+            workerPool.SetWorkerCount(workerController.WorkerCount);
+
+            while (!workerPool.WaitForCompletion(cancellationCheckInterval))
+            {
+                if (state == ThumbnailsPreloaderState.Canceled)
+                {
+                    workerPool.Cancel();
+                    return; //The worker threads are background threads, so the application does not wait for files in progress
+                }
+
+                TimeSpan measurementDuration = measurementStopwatch.Elapsed;
+                int currentProcessedItemsCount = Volatile.Read(ref processedItemsCount);
+                int measuredItemsCount = currentProcessedItemsCount - processedItemsCountAtMeasurementStart;
+                if (measurementDuration < throughputMeasurementInterval || measuredItemsCount < MinimumFilesPerMeasurement) continue;
+
+                workerPool.SetWorkerCount(workerController.RecordThroughput(measuredItemsCount / measurementDuration.TotalSeconds));
+                processedItemsCountAtMeasurementStart = currentProcessedItemsCount;
+                measurementStopwatch.Restart();
+            }
+            state = ThumbnailsPreloaderState.Done;
         }
     }
 }

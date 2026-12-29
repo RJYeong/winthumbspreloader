@@ -8,18 +8,20 @@ namespace WinThumbsPreloader
         public bool includeNestedDirectories;
         public bool silentMode;
         public bool multithreaded;
+        public bool benchmark;
         public string path;
 
         public Options(string[] arguments)
         {
             //Check if we have more arguments than we support
-            badArguments = (arguments.Length == 0 || arguments.Length > 4);
+            badArguments = (arguments.Length == 0 || arguments.Length > 5);
             if (badArguments) return;
 
             //Set default options
             includeNestedDirectories = false;
             silentMode = false;
             multithreaded = false;
+            benchmark = false;
             //Set the options the user wants from the arguments
             foreach (string argu in arguments) {
                 switch (argu) {
@@ -32,6 +34,9 @@ namespace WinThumbsPreloader
                     case "-m":
                         multithreaded = true;
                         break;
+                    case "-b":
+                        benchmark = true;
+                        break;
                     default:
                         path = argu;
                         break;
@@ -39,7 +44,7 @@ namespace WinThumbsPreloader
             }
 
             //Check if the path we grabbed is real
-            badArguments = !(Directory.Exists(path) || File.Exists(path));
+            badArguments = !(Directory.Exists(path) || (File.Exists(path) && !benchmark)); //The benchmark needs a directory
             if (badArguments) return;
         }
     }

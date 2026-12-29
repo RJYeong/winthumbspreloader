@@ -68,7 +68,8 @@ For better thumbnail and preview support with certain file types:
 
 - `-s` - Silent mode
 - `-r` - Recursive directory search
-- `-m` - Multi-threaded generation
+- `-m` - Multi-threaded generation. The number of workers (1 to 64) adapts to the measured images per second
+- `-b` - Benchmark. Times 1, 4, 8, 16, and 32 workers with the previous threading model (`Parallel.ForEach`) and the new one (STA threads), then shows the result and saves it to `%TEMP%\WinThumbsPreloader-benchmark.txt`. Use a folder with at least 5,000 images
 
 ### Example
 
