@@ -150,4 +150,40 @@
   <data name="ThumbnailsPreloader_ItemsRemaining" xml:space="preserve">
     <value>Осталось элементов: {0:N0}</value>
   </data>
+  <data name="MainForm_About" xml:space="preserve">
+    <value>О программе</value>
+  </data>
+  <data name="MainForm_AddFolder" xml:space="preserve">
+    <value>Добавить папку...</value>
+  </data>
+  <data name="MainForm_ChooseFolder" xml:space="preserve">
+    <value>Выберите папку для загрузки эскизов</value>
+  </data>
+  <data name="MainForm_Finished" xml:space="preserve">
+    <value>Готово. Обработано файлов: {0:N0}</value>
+  </data>
+  <data name="MainForm_Folders" xml:space="preserve">
+    <value>Папки для загрузки эскизов (папки можно перетащить сюда):</value>
+  </data>
+  <data name="MainForm_FoldersNotFound" xml:space="preserve">
+    <value>Эти папки не найдены:</value>
+  </data>
+  <data name="MainForm_IncludeSubfolders" xml:space="preserve">
+    <value>Включая подпапки</value>
+  </data>
+  <data name="MainForm_Multithreaded" xml:space="preserve">
+    <value>Использовать несколько потоков (быстрее)</value>
+  </data>
+  <data name="MainForm_NoFilesFound" xml:space="preserve">
+    <value>Поддерживаемые файлы не найдены</value>
+  </data>
+  <data name="MainForm_RemoveFolder" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="MainForm_Start" xml:space="preserve">
+    <value>Начать</value>
+  </data>
+  <data name="MainForm_Stopped" xml:space="preserve">
+    <value>Остановлено. Обработано файлов: {0:N0} из {1:N0}</value>
+  </data>
 </root>

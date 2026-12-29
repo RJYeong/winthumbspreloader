@@ -23,6 +23,16 @@ namespace WinThumbsPreloader
             System.Threading.Thread.CurrentThread.CurrentCulture = culture;
             System.Threading.Thread.CurrentThread.CurrentUICulture = culture;
             */
+            if (arguments.Length == 0)
+            {
+                //The extensions list is read from the current directory, and the About window saves it next to the executable
+                Directory.SetCurrentDirectory(Application.StartupPath);
+                Application.EnableVisualStyles();
+                Application.SetCompatibleTextRenderingDefault(false);
+                Application.Run(new MainForm());
+                return;
+            }
+
             Options options = new Options(arguments);
             if (options.badArguments)
             {
