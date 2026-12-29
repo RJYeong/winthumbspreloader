@@ -103,6 +103,9 @@
       <DependentUpon>MainForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Options.cs" />
+    <Compile Include="PreloadJob.cs" />
+    <Compile Include="PreloadJobQueue.cs" />
+    <Compile Include="PreloadJobStore.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="ProgressDialog.cs">
       <SubType>Component</SubType>

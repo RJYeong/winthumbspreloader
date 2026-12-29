@@ -190,4 +190,58 @@
   <data name="MainForm_Stopped" xml:space="preserve">
     <value>Stopped. Files processed: {0:N0} of {1:N0}</value>
   </data>
+  <data name="MainForm_ConfirmDelete" xml:space="preserve">
+    <value>Delete the job "{0}"?</value>
+  </data>
+  <data name="MainForm_ConfirmReplace" xml:space="preserve">
+    <value>A job named "{0}" already exists. Replace it?</value>
+  </data>
+  <data name="MainForm_DeleteJob" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="MainForm_FoldersColumn" xml:space="preserve">
+    <value>Folders</value>
+  </data>
+  <data name="MainForm_JobName" xml:space="preserve">
+    <value>Job name:</value>
+  </data>
+  <data name="MainForm_LastRunColumn" xml:space="preserve">
+    <value>Last run</value>
+  </data>
+  <data name="MainForm_LoadFailed" xml:space="preserve">
+    <value>The saved jobs could not be loaded:</value>
+  </data>
+  <data name="MainForm_LoadJob" xml:space="preserve">
+    <value>Load</value>
+  </data>
+  <data name="MainForm_MoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="MainForm_MoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="MainForm_NameColumn" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="MainForm_QueueFinished" xml:space="preserve">
+    <value>Finished. Jobs: {0} of {1}. Files processed: {2:N0}</value>
+  </data>
+  <data name="MainForm_QueueStopped" xml:space="preserve">
+    <value>Stopped. Jobs finished: {0} of {1}. Files processed: {2:N0}</value>
+  </data>
+  <data name="MainForm_Regenerate" xml:space="preserve">
+    <value>Regenerate thumbnails that already exist (slower)</value>
+  </data>
+  <data name="MainForm_RunJobs" xml:space="preserve">
+    <value>Run checked</value>
+  </data>
+  <data name="MainForm_SavedJobs" xml:space="preserve">
+    <value>Saved jobs (checked jobs run from top to bottom, select a column to sort):</value>
+  </data>
+  <data name="MainForm_SaveFailed" xml:space="preserve">
+    <value>The jobs could not be saved:</value>
+  </data>
+  <data name="MainForm_SaveJob" xml:space="preserve">
+    <value>Save job</value>
+  </data>
 </root>
