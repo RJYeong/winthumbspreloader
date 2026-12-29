@@ -67,8 +67,18 @@ For better thumbnail and preview support with certain file types:
 Start `WinThumbsPreloader.exe` without arguments, or from the Start menu, to choose folders in a window:
 
 1. Add folders with **Add folder...**, or drag them from Explorer into the list.
-2. Set **Include subfolders** and **Use multiple threads**.
+2. Set **Include subfolders**, **Use multiple threads**, and **Regenerate thumbnails that already exist**.
 3. Select **Start**. All folders are processed in one run, and the window returns with the result.
+
+### Saved Jobs
+
+A job stores a name, folders, and options:
+
+- **Save job** saves the current folders and options under the job name. **Load** opens a saved job for changes.
+- **Run checked** runs the checked jobs one after another, from top to bottom. Canceling a job also stops the jobs after it.
+- Select a column header to sort the jobs, or use **Move up** and **Move down**. The order is saved.
+
+Jobs are stored in `%APPDATA%\WinThumbsPreloader\jobs.xml`.
 
 ---
 

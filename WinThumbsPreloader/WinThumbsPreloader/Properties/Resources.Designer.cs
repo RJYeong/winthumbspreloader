@@ -196,6 +196,168 @@ namespace WinThumbsPreloader.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Delete the job "{0}"?.
+        /// </summary>
+        internal static string MainForm_ConfirmDelete {
+            get {
+                return ResourceManager.GetString("MainForm_ConfirmDelete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A job named "{0}" already exists. Replace it?.
+        /// </summary>
+        internal static string MainForm_ConfirmReplace {
+            get {
+                return ResourceManager.GetString("MainForm_ConfirmReplace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete.
+        /// </summary>
+        internal static string MainForm_DeleteJob {
+            get {
+                return ResourceManager.GetString("MainForm_DeleteJob", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Folders.
+        /// </summary>
+        internal static string MainForm_FoldersColumn {
+            get {
+                return ResourceManager.GetString("MainForm_FoldersColumn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Job name:.
+        /// </summary>
+        internal static string MainForm_JobName {
+            get {
+                return ResourceManager.GetString("MainForm_JobName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last run.
+        /// </summary>
+        internal static string MainForm_LastRunColumn {
+            get {
+                return ResourceManager.GetString("MainForm_LastRunColumn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The saved jobs could not be loaded:.
+        /// </summary>
+        internal static string MainForm_LoadFailed {
+            get {
+                return ResourceManager.GetString("MainForm_LoadFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Load.
+        /// </summary>
+        internal static string MainForm_LoadJob {
+            get {
+                return ResourceManager.GetString("MainForm_LoadJob", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Move down.
+        /// </summary>
+        internal static string MainForm_MoveDown {
+            get {
+                return ResourceManager.GetString("MainForm_MoveDown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Move up.
+        /// </summary>
+        internal static string MainForm_MoveUp {
+            get {
+                return ResourceManager.GetString("MainForm_MoveUp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name.
+        /// </summary>
+        internal static string MainForm_NameColumn {
+            get {
+                return ResourceManager.GetString("MainForm_NameColumn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Finished. Jobs: {0} of {1}. Files processed: {2:N0}.
+        /// </summary>
+        internal static string MainForm_QueueFinished {
+            get {
+                return ResourceManager.GetString("MainForm_QueueFinished", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stopped. Jobs finished: {0} of {1}. Files processed: {2:N0}.
+        /// </summary>
+        internal static string MainForm_QueueStopped {
+            get {
+                return ResourceManager.GetString("MainForm_QueueStopped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Regenerate thumbnails that already exist (slower).
+        /// </summary>
+        internal static string MainForm_Regenerate {
+            get {
+                return ResourceManager.GetString("MainForm_Regenerate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Run checked.
+        /// </summary>
+        internal static string MainForm_RunJobs {
+            get {
+                return ResourceManager.GetString("MainForm_RunJobs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Saved jobs (checked jobs run from top to bottom, select a column to sort):.
+        /// </summary>
+        internal static string MainForm_SavedJobs {
+            get {
+                return ResourceManager.GetString("MainForm_SavedJobs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The jobs could not be saved:.
+        /// </summary>
+        internal static string MainForm_SaveFailed {
+            get {
+                return ResourceManager.GetString("MainForm_SaveFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save job.
+        /// </summary>
+        internal static string MainForm_SaveJob {
+            get {
+                return ResourceManager.GetString("MainForm_SaveJob", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Icon similar to (Icon).
         /// </summary>
         internal static System.Drawing.Icon MainIcon {

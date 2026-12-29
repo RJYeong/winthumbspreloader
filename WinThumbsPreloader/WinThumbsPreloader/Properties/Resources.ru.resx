@@ -186,4 +186,58 @@
   <data name="MainForm_Stopped" xml:space="preserve">
     <value>Остановлено. Обработано файлов: {0:N0} из {1:N0}</value>
   </data>
+  <data name="MainForm_ConfirmDelete" xml:space="preserve">
+    <value>Удалить задание "{0}"?</value>
+  </data>
+  <data name="MainForm_ConfirmReplace" xml:space="preserve">
+    <value>Задание "{0}" уже существует. Заменить его?</value>
+  </data>
+  <data name="MainForm_DeleteJob" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="MainForm_FoldersColumn" xml:space="preserve">
+    <value>Папки</value>
+  </data>
+  <data name="MainForm_JobName" xml:space="preserve">
+    <value>Имя задания:</value>
+  </data>
+  <data name="MainForm_LastRunColumn" xml:space="preserve">
+    <value>Последний запуск</value>
+  </data>
+  <data name="MainForm_LoadFailed" xml:space="preserve">
+    <value>Не удалось загрузить сохраненные задания:</value>
+  </data>
+  <data name="MainForm_LoadJob" xml:space="preserve">
+    <value>Загрузить</value>
+  </data>
+  <data name="MainForm_MoveDown" xml:space="preserve">
+    <value>Вниз</value>
+  </data>
+  <data name="MainForm_MoveUp" xml:space="preserve">
+    <value>Вверх</value>
+  </data>
+  <data name="MainForm_NameColumn" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="MainForm_QueueFinished" xml:space="preserve">
+    <value>Готово. Заданий: {0} из {1}. Обработано файлов: {2:N0}</value>
+  </data>
+  <data name="MainForm_QueueStopped" xml:space="preserve">
+    <value>Остановлено. Завершено заданий: {0} из {1}. Обработано файлов: {2:N0}</value>
+  </data>
+  <data name="MainForm_Regenerate" xml:space="preserve">
+    <value>Создавать заново уже существующие эскизы (медленнее)</value>
+  </data>
+  <data name="MainForm_RunJobs" xml:space="preserve">
+    <value>Запустить</value>
+  </data>
+  <data name="MainForm_SavedJobs" xml:space="preserve">
+    <value>Сохраненные задания (отмеченные выполняются сверху вниз, выберите столбец для сортировки):</value>
+  </data>
+  <data name="MainForm_SaveFailed" xml:space="preserve">
+    <value>Не удалось сохранить задания:</value>
+  </data>
+  <data name="MainForm_SaveJob" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
 </root>

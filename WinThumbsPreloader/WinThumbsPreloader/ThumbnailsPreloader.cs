@@ -24,6 +24,8 @@ namespace WinThumbsPreloader
     {
         private readonly List<DirectoryScanner> directoryScanners;
         private readonly Action<ThumbnailsPreloader> completed; //Null when the application must exit after processing
+        private readonly string progressTitlePrefix = "";
+        private readonly bool forceExtraction;
         private ProgressDialog progressDialog;
         private System.Windows.Forms.Timer progressDialogUpdateTimer;
 
@@ -37,6 +39,7 @@ namespace WinThumbsPreloader
         public ThumbnailsPreloaderState prevState = ThumbnailsPreloaderState.New;
         public int totalItemsCount = 0;
         public int processedItemsCount = 0;
+        public bool isCanceledByUser; //Set before completed is called
         public volatile string currentFile = "";
 
         string executablePath = "";
@@ -67,13 +70,15 @@ namespace WinThumbsPreloader
             Run();
         }
 
-        //Preloads several directories in one run and shows one progress dialog. Must be called on a thread with a message loop.
+        //Preloads the directories of a job in one run and shows one progress dialog. Must be called on a thread with a message loop.
         //Calls completed on that thread, after processing or cancellation, instead of exiting the application.
-        public ThumbnailsPreloader(IEnumerable<string> directoryPaths, bool includeNestedDirectories, bool multiThreaded, Action<ThumbnailsPreloader> completed)
+        public ThumbnailsPreloader(PreloadJob preloadJob, IEnumerable<string> directoryPaths, string progressTitlePrefix, Action<ThumbnailsPreloader> completed)
         {
-            directoryScanners = directoryPaths.Select(directoryPath => new DirectoryScanner(directoryPath, includeNestedDirectories)).ToList();
+            directoryScanners = directoryPaths.Select(directoryPath => new DirectoryScanner(directoryPath, preloadJob.IncludeSubfolders)).ToList();
             this.completed = completed;
-            _multiThreaded = multiThreaded;
+            this.progressTitlePrefix = progressTitlePrefix;
+            _multiThreaded = preloadJob.UseMultipleThreads;
+            forceExtraction = preloadJob.RegenerateExisting;
             InitProgressDialog();
             InitProgressDialogUpdateTimer();
             Run();
@@ -84,7 +89,7 @@ namespace WinThumbsPreloader
             progressDialog = new ProgressDialog();
             progressDialog.AutoClose = false;
             progressDialog.ShowTimeRemaining = false;
-            progressDialog.Title = "WinThumbsPreloader";
+            progressDialog.Title = progressTitlePrefix + "WinThumbsPreloader";
             progressDialog.CancelMessage = Resources.ThumbnailsPreloader_CancelMessage;
             progressDialog.Maximum = 100;
             progressDialog.Value = 0;
@@ -127,7 +132,7 @@ namespace WinThumbsPreloader
                     progressDialog.Marquee = false;
                 }
                 int currentProcessedItemsCount = Volatile.Read(ref processedItemsCount);
-                progressDialog.Title = String.Format(Resources.ThumbnailsPreloader_Processing, (currentProcessedItemsCount * 100) / totalItemsCount);
+                progressDialog.Title = progressTitlePrefix + String.Format(Resources.ThumbnailsPreloader_Processing, (currentProcessedItemsCount * 100) / totalItemsCount);
                 progressDialog.Line2 = Resources.ThumbnailsPreloader_Name + ": " + Path.GetFileName(currentFile);
                 progressDialog.Line3 = String.Format(Resources.ThumbnailsPreloader_ItemsRemaining, totalItemsCount - currentProcessedItemsCount);
                 progressDialog.Value = currentProcessedItemsCount;
@@ -144,6 +149,7 @@ namespace WinThumbsPreloader
             {
                 if (completed != null)
                 {
+                    isCanceledByUser = progressDialog.HasUserCancelled;
                     progressDialogUpdateTimer.Dispose();
                     progressDialog.Dispose();
                     completed(this);
@@ -192,7 +198,7 @@ namespace WinThumbsPreloader
                     try
                     {
                         currentFile = item;
-                        ThumbnailPreloader.PreloadThumbnail(item);
+                        ThumbnailPreloader.PreloadThumbnail(item, forceExtraction);
                         if (Interlocked.Increment(ref processedItemsCount) == totalItemsCount) state = ThumbnailsPreloaderState.Done;
                         if (state == ThumbnailsPreloaderState.Canceled) return;
                     }
@@ -210,7 +216,7 @@ namespace WinThumbsPreloader
             AdaptiveWorkerController workerController = new AdaptiveWorkerController();
             ThumbnailWorkerPool workerPool = new ThumbnailWorkerPool(
                 items,
-                () => new ThumbnailPreloader(),
+                () => new ThumbnailPreloader(forceExtraction),
                 filePath => currentFile = filePath,
                 isSuccessful => Interlocked.Increment(ref processedItemsCount));
 
